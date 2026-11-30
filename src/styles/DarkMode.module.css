@@ -1,3 +1,30 @@
-/* TODO (optional): Define styles for dark mode */
+.app {
+  min-height: 100vh;
+  padding: 2rem;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
 
-/* TODO (optional): Ensure text and background colors adjust for dark mode */
+.light {
+  background-color: #f9fafb;
+  color: #111827;
+}
+
+.dark {
+  background-color: #111827;
+  color: #f9fafb;
+}
+
+.toggleButton {
+  margin: 1rem 0;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.toggleButton:hover {
+  opacity: 0.85;
+}

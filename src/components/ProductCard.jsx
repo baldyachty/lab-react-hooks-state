@@ -1,7 +1,8 @@
 import React from 'react'
+import Button from '@mui/material/Button'
 import styles from '../styles/ProductCard.module.css'
 
-const ProductCard = ({ product }) => {
+const ProductCard = ({ product, onAddToCart }) => {
   return (
     <div
       className={`${styles.card} ${!product.inStock ? styles.outOfStock : ''}`}
@@ -10,8 +11,15 @@ const ProductCard = ({ product }) => {
       <p>Price: {product.price}</p>
       <p>Status: {product.inStock ? 'In Stock' : 'Out of Stock'}</p>
 
-      {/* TODO: Implement Add to Cart button functionality */}
-      <button data-testid={'product-' + product.id}>Add to Cart</button>
+      <Button
+        variant="contained"
+        size="small"
+        data-testid={'product-' + product.id}
+        onClick={() => onAddToCart(product)}
+        sx={{ mt: 1, textTransform: 'none', borderRadius: 2 }}
+      >
+        Add to Cart
+      </Button>
     </div>
   )
 }
